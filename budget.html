@@ -42,8 +42,15 @@
     .hdr-right{text-align:right;font-size:12px;color:var(--t3);line-height:1.5;}
     .refresh-stale{color:var(--yellow);font-size:11px;margin-top:2px;}
 
+    /* ── Tab Switcher ── */
+    .tab-bar{display:flex;gap:8px;padding:14px 20px 0;}
+    .tab-btn{flex:1;padding:9px 16px;background:var(--s1);border:1px solid var(--border);
+      border-radius:12px;color:var(--t2);font-size:13px;font-weight:600;cursor:pointer;
+      text-align:center;transition:all .2s;}
+    .tab-btn.active{background:var(--accent);border-color:var(--accent);color:#080d1a;}
+
     /* ── Savings Control ── */
-    .savings-wrap{padding:18px 20px 0;}
+    .savings-wrap{padding:14px 20px 0;}
     .savings-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
     .savings-label{font-size:13px;color:var(--t2);}
     .savings-value{font-size:14px;font-weight:700;color:var(--accent);}
@@ -113,6 +120,17 @@
     .nec-name{font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;}
     .nec-amt{font-size:18px;font-weight:700;color:var(--text);}
     .nec-count{font-size:11px;color:var(--t3);margin-top:3px;}
+
+    /* ── Spending Breakdown ── */
+    .disc-row{display:flex;align-items:center;padding:11px 18px;border-bottom:1px solid var(--border);}
+    .disc-row:last-child{border-bottom:none;}
+    .disc-icon{font-size:17px;width:28px;flex-shrink:0;text-align:center;}
+    .disc-label{font-size:13px;font-weight:500;flex:1;margin-left:8px;}
+    .disc-bar-wrap{width:60px;height:4px;background:var(--s3);border-radius:4px;overflow:hidden;margin:0 12px;flex-shrink:0;}
+    .disc-bar{height:100%;border-radius:4px;background:var(--accent);}
+    .disc-right{text-align:right;flex-shrink:0;}
+    .disc-amt{font-size:13px;font-weight:600;}
+    .disc-ct{font-size:10px;color:var(--t3);margin-top:2px;}
 
     /* ── Debt section ── */
     .debt-row{padding:14px 18px;border-bottom:1px solid var(--border);}
@@ -184,113 +202,113 @@
 const SPENDING = {
   lastRefreshed: "2026-05-24T22:00:00",
   month: "2026-05",
-  paychecksThisMonth: 3,  // May 1, May 15, May 29 (3rd incoming)
+  paychecksThisMonth: 3,
   bonusPaycheck: true,
   discretionary: [
     // Amex — dining
-    {date:"2026-05-21",merchant:"Popeyes",amount:23.79},
-    {date:"2026-05-21",merchant:"Aplpay Groton (restaurant)",amount:16.96},
-    {date:"2026-05-20",merchant:"Panera Bread",amount:27.21},
-    {date:"2026-05-14",merchant:"Aplpay Boston",amount:5.38},
-    {date:"2026-05-12",merchant:"Uber Eats",amount:71.97},
-    {date:"2026-05-12",merchant:"Aplpay Groton",amount:24.82},
-    {date:"2026-05-12",merchant:"Burger King",amount:4.71},
-    {date:"2026-05-12",merchant:"Aplpay Groton",amount:25.00},
-    {date:"2026-05-12",merchant:"Popeyes",amount:15.43},
-    {date:"2026-05-11",merchant:"Aplpay Bonappetit",amount:4.99},
-    {date:"2026-05-10",merchant:"Popeyes",amount:10.49},
-    {date:"2026-05-09",merchant:"DoorDash",amount:40.51},
-    {date:"2026-05-08",merchant:"Cafe Sol",amount:48.84},
-    {date:"2026-05-07",merchant:"Cafe Sol",amount:4.83},
-    {date:"2026-05-07",merchant:"Cafe Sol",amount:32.72},
-    {date:"2026-05-06",merchant:"Panera Bread",amount:16.10},
-    {date:"2026-05-02",merchant:"Burger King",amount:13.29},
-    {date:"2026-05-02",merchant:"Dunkin'",amount:5.61},
+    {date:"2026-05-21",merchant:"Popeyes",amount:23.79,cat:"dining"},
+    {date:"2026-05-21",merchant:"Aplpay Groton (restaurant)",amount:16.96,cat:"dining"},
+    {date:"2026-05-20",merchant:"Panera Bread",amount:27.21,cat:"dining"},
+    {date:"2026-05-14",merchant:"Aplpay Boston",amount:5.38,cat:"dining"},
+    {date:"2026-05-12",merchant:"Uber Eats",amount:71.97,cat:"delivery"},
+    {date:"2026-05-12",merchant:"Aplpay Groton",amount:24.82,cat:"dining"},
+    {date:"2026-05-12",merchant:"Burger King",amount:4.71,cat:"dining"},
+    {date:"2026-05-12",merchant:"Aplpay Groton",amount:25.00,cat:"dining"},
+    {date:"2026-05-12",merchant:"Popeyes",amount:15.43,cat:"dining"},
+    {date:"2026-05-11",merchant:"Aplpay Bonappetit",amount:4.99,cat:"dining"},
+    {date:"2026-05-10",merchant:"Popeyes",amount:10.49,cat:"dining"},
+    {date:"2026-05-09",merchant:"DoorDash",amount:40.51,cat:"delivery"},
+    {date:"2026-05-08",merchant:"Cafe Sol",amount:48.84,cat:"dining"},
+    {date:"2026-05-07",merchant:"Cafe Sol",amount:4.83,cat:"dining"},
+    {date:"2026-05-07",merchant:"Cafe Sol",amount:32.72,cat:"dining"},
+    {date:"2026-05-06",merchant:"Panera Bread",amount:16.10,cat:"dining"},
+    {date:"2026-05-02",merchant:"Burger King",amount:13.29,cat:"dining"},
+    {date:"2026-05-02",merchant:"Dunkin'",amount:5.61,cat:"coffee"},
     // Amex — shopping & misc
-    {date:"2026-05-20",merchant:"Lowe's (home maint.)",amount:187.76},
-    {date:"2026-05-16",merchant:"Aplpay Americana",amount:67.94},
-    {date:"2026-05-16",merchant:"Soapy Noble (car wash)",amount:49.99},
-    {date:"2026-05-14",merchant:"Aplpay Clinton",amount:55.17},
-    {date:"2026-05-14",merchant:"Target",amount:10.00},
-    {date:"2026-05-14",merchant:"Target",amount:15.00},
-    {date:"2026-05-13",merchant:"Target",amount:32.29},
-    {date:"2026-05-13",merchant:"Target",amount:135.06},
-    {date:"2026-05-13",merchant:"Book Barn",amount:8.51},
-    {date:"2026-05-13",merchant:"Book Barn",amount:1.33},
-    {date:"2026-05-13",merchant:"Supreme",amount:25.00},
-    {date:"2026-05-13",merchant:"Supreme",amount:25.00},
-    {date:"2026-05-12",merchant:"Futnext",amount:4.99},
-    {date:"2026-05-11",merchant:"Aplpay (misc)",amount:109.75},
-    {date:"2026-05-10",merchant:"Google One",amount:21.26},
-    {date:"2026-05-10",merchant:"Google One",amount:21.26},
-    {date:"2026-05-10",merchant:"Google One",amount:21.26},
-    {date:"2026-05-10",merchant:"Michaels",amount:17.44},
-    {date:"2026-05-10",merchant:"Smiths Acres (landscaping)",amount:46.79},
-    {date:"2026-05-10",merchant:"Target",amount:2.69},
-    {date:"2026-05-09",merchant:"White Gate (auto)",amount:5.85},
-    {date:"2026-05-08",merchant:"Aplpay Niantic (auto repair)",amount:416.00},
-    {date:"2026-05-05",merchant:"Target",amount:47.61},
-    {date:"2026-05-04",merchant:"Fantasypros",amount:71.88},
-    {date:"2026-05-04",merchant:"Uber",amount:9.99},
-    {date:"2026-05-03",merchant:"Lowe's (home maint.)",amount:5.75},
-    {date:"2026-05-02",merchant:"Lowe's (home maint.)",amount:50.15},
-    {date:"2026-05-02",merchant:"Best Buy",amount:62.74},
-    {date:"2026-05-01",merchant:"Target",amount:13.81},
-    {date:"2026-05-01",merchant:"Lowe's (home maint.)",amount:79.49},
+    {date:"2026-05-20",merchant:"Lowe's (home maint.)",amount:187.76,cat:"home"},
+    {date:"2026-05-16",merchant:"Aplpay Americana",amount:67.94,cat:"shopping"},
+    {date:"2026-05-16",merchant:"Soapy Noble (car wash)",amount:49.99,cat:"auto"},
+    {date:"2026-05-14",merchant:"Aplpay Clinton",amount:55.17,cat:"shopping"},
+    {date:"2026-05-14",merchant:"Target",amount:10.00,cat:"shopping"},
+    {date:"2026-05-14",merchant:"Target",amount:15.00,cat:"shopping"},
+    {date:"2026-05-13",merchant:"Target",amount:32.29,cat:"shopping"},
+    {date:"2026-05-13",merchant:"Target",amount:135.06,cat:"shopping"},
+    {date:"2026-05-13",merchant:"Book Barn",amount:8.51,cat:"shopping"},
+    {date:"2026-05-13",merchant:"Book Barn",amount:1.33,cat:"shopping"},
+    {date:"2026-05-13",merchant:"Supreme",amount:25.00,cat:"shopping"},
+    {date:"2026-05-13",merchant:"Supreme",amount:25.00,cat:"shopping"},
+    {date:"2026-05-12",merchant:"Futnext",amount:4.99,cat:"subscriptions"},
+    {date:"2026-05-11",merchant:"Aplpay (misc)",amount:109.75,cat:"shopping"},
+    {date:"2026-05-10",merchant:"Google One",amount:21.26,cat:"subscriptions"},
+    {date:"2026-05-10",merchant:"Google One",amount:21.26,cat:"subscriptions"},
+    {date:"2026-05-10",merchant:"Google One",amount:21.26,cat:"subscriptions"},
+    {date:"2026-05-10",merchant:"Michaels",amount:17.44,cat:"shopping"},
+    {date:"2026-05-10",merchant:"Smiths Acres (landscaping)",amount:46.79,cat:"home"},
+    {date:"2026-05-10",merchant:"Target",amount:2.69,cat:"shopping"},
+    {date:"2026-05-09",merchant:"White Gate (auto)",amount:5.85,cat:"auto"},
+    {date:"2026-05-08",merchant:"Aplpay Niantic (auto repair)",amount:416.00,cat:"auto"},
+    {date:"2026-05-05",merchant:"Target",amount:47.61,cat:"shopping"},
+    {date:"2026-05-04",merchant:"Fantasypros",amount:71.88,cat:"entertainment"},
+    {date:"2026-05-04",merchant:"Uber",amount:9.99,cat:"auto"},
+    {date:"2026-05-03",merchant:"Lowe's (home maint.)",amount:5.75,cat:"home"},
+    {date:"2026-05-02",merchant:"Lowe's (home maint.)",amount:50.15,cat:"home"},
+    {date:"2026-05-02",merchant:"Best Buy",amount:62.74,cat:"shopping"},
+    {date:"2026-05-01",merchant:"Target",amount:13.81,cat:"shopping"},
+    {date:"2026-05-01",merchant:"Lowe's (home maint.)",amount:79.49,cat:"home"},
     // Quicksilver — dining
-    {date:"2026-05-21",merchant:"Eastside Lounge",amount:58.77},
-    {date:"2026-05-21",merchant:"Dunkin'",amount:4.80},
-    {date:"2026-05-20",merchant:"Narragansett Kitchen",amount:43.64},
-    {date:"2026-05-19",merchant:"Tri Town Foods",amount:38.61},
-    {date:"2026-05-18",merchant:"Cafe Sol",amount:33.75},
-    {date:"2026-05-18",merchant:"Cafe Sol",amount:21.32},
-    {date:"2026-05-16",merchant:"Taza Grill",amount:16.02},
-    {date:"2026-05-15",merchant:"Sift Niantic",amount:22.16},
-    {date:"2026-05-11",merchant:"Castello of Niantic",amount:363.21},
-    {date:"2026-05-11",merchant:"Tony D's Craft",amount:31.20},
-    {date:"2026-05-11",merchant:"When Pigs Fly",amount:56.04},
-    {date:"2026-05-11",merchant:"Tst (restaurant)",amount:109.07},
-    {date:"2026-05-11",merchant:"Dunkin'",amount:5.45},
-    {date:"2026-05-11",merchant:"Dunkin'",amount:4.18},
-    {date:"2026-05-09",merchant:"Tst (restaurant)",amount:109.37},
-    {date:"2026-05-07",merchant:"Sift Niantic",amount:24.39},
-    {date:"2026-05-07",merchant:"Dunkin'",amount:4.18},
-    {date:"2026-05-06",merchant:"Dairy Queen",amount:10.50},
-    {date:"2026-05-04",merchant:"McDonald's",amount:13.09},
-    {date:"2026-05-04",merchant:"Cafe Sol",amount:40.77},
-    {date:"2026-05-04",merchant:"Dunkin'",amount:11.02},
+    {date:"2026-05-21",merchant:"Eastside Lounge",amount:58.77,cat:"dining"},
+    {date:"2026-05-21",merchant:"Dunkin'",amount:4.80,cat:"coffee"},
+    {date:"2026-05-20",merchant:"Narragansett Kitchen",amount:43.64,cat:"dining"},
+    {date:"2026-05-19",merchant:"Tri Town Foods",amount:38.61,cat:"dining"},
+    {date:"2026-05-18",merchant:"Cafe Sol",amount:33.75,cat:"dining"},
+    {date:"2026-05-18",merchant:"Cafe Sol",amount:21.32,cat:"dining"},
+    {date:"2026-05-16",merchant:"Taza Grill",amount:16.02,cat:"dining"},
+    {date:"2026-05-15",merchant:"Sift Niantic",amount:22.16,cat:"dining"},
+    {date:"2026-05-11",merchant:"Castello of Niantic",amount:363.21,cat:"dining"},
+    {date:"2026-05-11",merchant:"Tony D's Craft",amount:31.20,cat:"dining"},
+    {date:"2026-05-11",merchant:"When Pigs Fly",amount:56.04,cat:"dining"},
+    {date:"2026-05-11",merchant:"Tst (restaurant)",amount:109.07,cat:"dining"},
+    {date:"2026-05-11",merchant:"Dunkin'",amount:5.45,cat:"coffee"},
+    {date:"2026-05-11",merchant:"Dunkin'",amount:4.18,cat:"coffee"},
+    {date:"2026-05-09",merchant:"Tst (restaurant)",amount:109.37,cat:"dining"},
+    {date:"2026-05-07",merchant:"Sift Niantic",amount:24.39,cat:"dining"},
+    {date:"2026-05-07",merchant:"Dunkin'",amount:4.18,cat:"coffee"},
+    {date:"2026-05-06",merchant:"Dairy Queen",amount:10.50,cat:"dining"},
+    {date:"2026-05-04",merchant:"McDonald's",amount:13.09,cat:"dining"},
+    {date:"2026-05-04",merchant:"Cafe Sol",amount:40.77,cat:"dining"},
+    {date:"2026-05-04",merchant:"Dunkin'",amount:11.02,cat:"coffee"},
     // Quicksilver — shopping & misc
-    {date:"2026-05-20",merchant:"Macy's",amount:98.35},
-    {date:"2026-05-20",merchant:"Untuckit",amount:97.00},
-    {date:"2026-05-20",merchant:"Staples",amount:4.39},
-    {date:"2026-05-19",merchant:"Xbox",amount:26.58},
-    {date:"2026-05-19",merchant:"Spo Mysticmarket",amount:36.12},
-    {date:"2026-05-18",merchant:"Apple",amount:3.02},
-    {date:"2026-05-18",merchant:"Petco",amount:81.02},
-    {date:"2026-05-16",merchant:"Spo Mysticmarket",amount:34.44},
-    {date:"2026-05-15",merchant:"Re Vera Services",amount:115.00},
-    {date:"2026-05-14",merchant:"Ace Home Center",amount:9.56},
-    {date:"2026-05-13",merchant:"Petco",amount:24.99},
-    {date:"2026-05-12",merchant:"OpenAI",amount:21.27},
-    {date:"2026-05-09",merchant:"Bestway Hardware",amount:7.43},
-    {date:"2026-05-05",merchant:"Walmart",amount:43.44},
-    {date:"2026-05-04",merchant:"Mystic Cycle Centre",amount:116.94},
-    {date:"2026-05-04",merchant:"Xbox",amount:14.35},
-    {date:"2026-05-02",merchant:"Apple",amount:10.62},
-    {date:"2026-05-02",merchant:"Target",amount:77.62},
-    {date:"2026-05-01",merchant:"Xbox",amount:14.35},
-    // Liberty — cash / direct spending (not bill payments)
-    {date:"2026-05-22",merchant:"ATM — Las Vegas",amount:251.99},
-    {date:"2026-05-20",merchant:"ATM — Las Vegas",amount:211.99},
-    {date:"2026-05-19",merchant:"ATM — Las Vegas",amount:211.99},
-    {date:"2026-05-19",merchant:"DraftKings",amount:10.00},
-    {date:"2026-05-11",merchant:"ATM Withdrawal",amount:700.00},
-    {date:"2026-05-11",merchant:"Lowe's (home/rental)",amount:900.00},
-    {date:"2026-05-09",merchant:"Baby Cubby Store",amount:108.73},
-    {date:"2026-05-09",merchant:"Affirm (BNPL payment)",amount:152.32},
-    {date:"2026-05-08",merchant:"Best Buy",amount:180.00},
-    {date:"2026-05-08",merchant:"DraftKings",amount:5.00},
-    {date:"2026-05-08",merchant:"DraftKings",amount:61.88},
+    {date:"2026-05-20",merchant:"Macy's",amount:98.35,cat:"shopping"},
+    {date:"2026-05-20",merchant:"Untuckit",amount:97.00,cat:"shopping"},
+    {date:"2026-05-20",merchant:"Staples",amount:4.39,cat:"shopping"},
+    {date:"2026-05-19",merchant:"Xbox",amount:26.58,cat:"entertainment"},
+    {date:"2026-05-19",merchant:"Spo Mysticmarket",amount:36.12,cat:"shopping"},
+    {date:"2026-05-18",merchant:"Apple",amount:3.02,cat:"subscriptions"},
+    {date:"2026-05-18",merchant:"Petco",amount:81.02,cat:"pets"},
+    {date:"2026-05-16",merchant:"Spo Mysticmarket",amount:34.44,cat:"shopping"},
+    {date:"2026-05-15",merchant:"Re Vera Services",amount:115.00,cat:"home"},
+    {date:"2026-05-14",merchant:"Ace Home Center",amount:9.56,cat:"home"},
+    {date:"2026-05-13",merchant:"Petco",amount:24.99,cat:"pets"},
+    {date:"2026-05-12",merchant:"OpenAI",amount:21.27,cat:"subscriptions"},
+    {date:"2026-05-09",merchant:"Bestway Hardware",amount:7.43,cat:"home"},
+    {date:"2026-05-05",merchant:"Walmart",amount:43.44,cat:"shopping"},
+    {date:"2026-05-04",merchant:"Mystic Cycle Centre",amount:116.94,cat:"auto"},
+    {date:"2026-05-04",merchant:"Xbox",amount:14.35,cat:"entertainment"},
+    {date:"2026-05-02",merchant:"Apple",amount:10.62,cat:"subscriptions"},
+    {date:"2026-05-02",merchant:"Target",amount:77.62,cat:"shopping"},
+    {date:"2026-05-01",merchant:"Xbox",amount:14.35,cat:"entertainment"},
+    // Liberty — cash / direct spending
+    {date:"2026-05-22",merchant:"ATM — Las Vegas",amount:251.99,cat:"cash"},
+    {date:"2026-05-20",merchant:"ATM — Las Vegas",amount:211.99,cat:"cash"},
+    {date:"2026-05-19",merchant:"ATM — Las Vegas",amount:211.99,cat:"cash"},
+    {date:"2026-05-19",merchant:"DraftKings",amount:10.00,cat:"entertainment"},
+    {date:"2026-05-11",merchant:"ATM Withdrawal",amount:700.00,cat:"cash"},
+    {date:"2026-05-11",merchant:"Lowe's (home/rental)",amount:900.00,cat:"home"},
+    {date:"2026-05-09",merchant:"Baby Cubby Store",amount:108.73,cat:"shopping"},
+    {date:"2026-05-09",merchant:"Affirm (BNPL payment)",amount:152.32,cat:"other"},
+    {date:"2026-05-08",merchant:"Best Buy",amount:180.00,cat:"shopping"},
+    {date:"2026-05-08",merchant:"DraftKings",amount:5.00,cat:"entertainment"},
+    {date:"2026-05-08",merchant:"DraftKings",amount:61.88,cat:"entertainment"},
   ],
   groceries: [
     {date:"2026-05-20",merchant:"Stop & Shop",amount:132.31},
@@ -341,10 +359,16 @@ const SPENDING = {
   </div>
 </div>
 
+<!-- Tab Switcher -->
+<div class="tab-bar">
+  <button class="tab-btn active" data-tab="this-month" onclick="switchTab('this-month')">This Month</button>
+  <button class="tab-btn" data-tab="june" onclick="switchTab('june')">June &rarr;</button>
+</div>
+
 <!-- Savings Slider -->
 <div class="savings-wrap">
   <div class="savings-row">
-    <span class="savings-label">Savings target</span>
+    <span class="savings-label" id="savings-label-text">Savings target</span>
     <span class="savings-value" id="slider-label">10% — $0/mo</span>
   </div>
   <input type="range" id="savings-slider" min="0" max="25" step="1" value="10">
@@ -353,14 +377,14 @@ const SPENDING = {
 
 <!-- Hero -->
 <div class="hero">
-  <div class="hero-label">Daily Discretionary Budget</div>
+  <div class="hero-label" id="hero-label">Daily Discretionary Budget</div>
   <div class="hero-amt" id="hero-amt"><sup>$</sup><span id="hero-dollars">—</span><span class="cents" id="hero-cents"></span></div>
   <div class="hero-sub" id="hero-sub">Ask Claude to refresh for live spending data</div>
   <div id="bonus-tag"></div>
 </div>
 
-<!-- Progress bar -->
-<div class="prog-wrap">
+<!-- Progress bar (this-month only) -->
+<div class="prog-wrap" id="prog-wrap">
   <div class="prog-meta"><span id="prog-label">Month progress</span><span id="prog-days"></span></div>
   <div class="prog-bg"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
 </div>
@@ -375,76 +399,136 @@ const SPENDING = {
   ⚠️ Some debt balances need to be entered. Tap ✏️ to fill them in.
 </div>
 
-<!-- Monthly Summary -->
-<div class="sec">This Month</div>
-<div class="card">
-  <div class="sum-row"><span class="lbl">Income</span><span id="sum-income" style="color:var(--green)">—</span></div>
-  <div class="sum-row"><span class="lbl">Fixed bills</span><span id="sum-bills" style="color:var(--red)">—</span></div>
-  <div class="sum-row"><span class="lbl">Savings target</span><span id="sum-savings" style="color:var(--indigo)">—</span></div>
-  <div class="sum-divider"></div>
-  <div class="sum-row"><span class="lbl">Discretionary pool</span><span id="sum-pool" style="color:var(--accent)">—</span></div>
-  <div class="sum-row"><span class="lbl">Spent (discretionary)</span><span id="sum-spent" style="color:var(--red)">—</span></div>
-  <div class="sum-row"><span class="lbl">Remaining · <span id="sum-daysrem" style="font-weight:400"></span></span><span id="sum-remaining" style="color:var(--green)">—</span></div>
-</div>
+<!-- ═══════════════════════════════════════════ THIS MONTH VIEW ═══ -->
+<div id="view-this-month">
 
-<!-- Necessity Tracking -->
-<div class="sec">Necessities This Month</div>
-<div class="card" style="padding:0;overflow:hidden;">
-  <div class="nec-grid">
-    <div class="nec-cell">
-      <div class="nec-icon">🛒</div>
-      <div class="nec-name">Groceries</div>
-      <div class="nec-amt" id="nec-groceries">—</div>
-      <div class="nec-count" id="nec-groceries-ct"></div>
-    </div>
-    <div class="nec-cell">
-      <div class="nec-icon">⛽</div>
-      <div class="nec-name">Gas</div>
-      <div class="nec-amt" id="nec-gas">—</div>
-      <div class="nec-count" id="nec-gas-ct"></div>
-    </div>
-    <div class="nec-cell">
-      <div class="nec-icon">💊</div>
-      <div class="nec-name">Pharmacy</div>
-      <div class="nec-amt" id="nec-pharmacy">—</div>
-      <div class="nec-count" id="nec-pharmacy-ct"></div>
+  <!-- Monthly Summary -->
+  <div class="sec">This Month</div>
+  <div class="card">
+    <div class="sum-row"><span class="lbl">Income</span><span id="sum-income" style="color:var(--green)">—</span></div>
+    <div class="sum-row"><span class="lbl">Fixed bills</span><span id="sum-bills" style="color:var(--red)">—</span></div>
+    <div class="sum-row"><span class="lbl">Savings target</span><span id="sum-savings" style="color:var(--indigo)">—</span></div>
+    <div class="sum-divider"></div>
+    <div class="sum-row"><span class="lbl">Discretionary pool</span><span id="sum-pool" style="color:var(--accent)">—</span></div>
+    <div class="sum-row"><span class="lbl">Spent (discretionary)</span><span id="sum-spent" style="color:var(--red)">—</span></div>
+    <div class="sum-row"><span class="lbl">Remaining · <span id="sum-daysrem" style="font-weight:400"></span></span><span id="sum-remaining" style="color:var(--green)">—</span></div>
+  </div>
+
+  <!-- Necessity Tracking -->
+  <div class="sec">Necessities This Month</div>
+  <div class="card" style="padding:0;overflow:hidden;">
+    <div class="nec-grid">
+      <div class="nec-cell">
+        <div class="nec-icon">🛒</div>
+        <div class="nec-name">Groceries</div>
+        <div class="nec-amt" id="nec-groceries">—</div>
+        <div class="nec-count" id="nec-groceries-ct"></div>
+      </div>
+      <div class="nec-cell">
+        <div class="nec-icon">⛽</div>
+        <div class="nec-name">Gas</div>
+        <div class="nec-amt" id="nec-gas">—</div>
+        <div class="nec-count" id="nec-gas-ct"></div>
+      </div>
+      <div class="nec-cell">
+        <div class="nec-icon">💊</div>
+        <div class="nec-name">Pharmacy</div>
+        <div class="nec-amt" id="nec-pharmacy">—</div>
+        <div class="nec-count" id="nec-pharmacy-ct"></div>
+      </div>
     </div>
   </div>
-</div>
 
-<!-- Upcoming 7 days -->
-<div class="sec">Upcoming (Next 7 Days)</div>
-<div class="card" id="upcoming-card"></div>
-
-<!-- Debt Paydown -->
-<div class="sec">Debt Paydown</div>
-<div class="card" id="debt-card"></div>
-
-<!-- Fixed Bills (collapsible) -->
-<div class="sec">Fixed Bills</div>
-<div class="card">
-  <div class="card-header" onclick="toggleCard('bills-body','bills-chev')">
-    <span class="card-title">Monthly Bills</span>
-    <div style="display:flex;align-items:center;gap:10px;">
-      <span class="card-total" id="bills-total" style="color:var(--red)"></span>
-      <span class="card-chevron" id="bills-chev">▼</span>
+  <!-- Spending Breakdown -->
+  <div class="sec">Spending Breakdown</div>
+  <div class="card">
+    <div class="card-header" onclick="toggleCard('disc-body','disc-chev')">
+      <span class="card-title">Discretionary by Category</span>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span class="card-total" id="disc-total" style="color:var(--amber)"></span>
+        <span class="card-chevron open" id="disc-chev">▼</span>
+      </div>
     </div>
+    <div class="card-body open" id="disc-body"></div>
   </div>
-  <div class="card-body" id="bills-body"></div>
-</div>
 
-<!-- Income (collapsible) -->
-<div class="sec">Regular Income</div>
-<div class="card">
-  <div class="card-header" onclick="toggleCard('income-body','income-chev')">
-    <span class="card-title">Income Sources</span>
-    <div style="display:flex;align-items:center;gap:10px;">
-      <span class="card-total" id="income-total" style="color:var(--green)"></span>
-      <span class="card-chevron" id="income-chev">▼</span>
+  <!-- Upcoming 7 days -->
+  <div class="sec">Upcoming (Next 7 Days)</div>
+  <div class="card" id="upcoming-card"></div>
+
+  <!-- Debt Paydown -->
+  <div class="sec">Debt Paydown</div>
+  <div class="card" id="debt-card"></div>
+
+  <!-- Fixed Bills (collapsible) -->
+  <div class="sec">Fixed Bills</div>
+  <div class="card">
+    <div class="card-header" onclick="toggleCard('bills-body','bills-chev')">
+      <span class="card-title">Monthly Bills</span>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span class="card-total" id="bills-total" style="color:var(--red)"></span>
+        <span class="card-chevron" id="bills-chev">▼</span>
+      </div>
     </div>
+    <div class="card-body" id="bills-body"></div>
   </div>
-  <div class="card-body" id="income-body"></div>
-</div>
+
+  <!-- Income (collapsible) -->
+  <div class="sec">Regular Income</div>
+  <div class="card">
+    <div class="card-header" onclick="toggleCard('income-body','income-chev')">
+      <span class="card-title">Income Sources</span>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span class="card-total" id="income-total" style="color:var(--green)"></span>
+        <span class="card-chevron" id="income-chev">▼</span>
+      </div>
+    </div>
+    <div class="card-body" id="income-body"></div>
+  </div>
+
+</div><!-- end view-this-month -->
+
+<!-- ═══════════════════════════════════════════════ JUNE VIEW ═══ -->
+<div id="view-june" style="display:none">
+
+  <!-- June Overview -->
+  <div class="sec">June Overview</div>
+  <div class="card">
+    <div class="sum-row"><span class="lbl">Income</span><span id="jun-income" style="color:var(--green)">—</span></div>
+    <div class="sum-row"><span class="lbl">Fixed bills</span><span id="jun-bills-sum" style="color:var(--red)">—</span></div>
+    <div class="sum-row"><span class="lbl">Savings target</span><span id="jun-savings" style="color:var(--indigo)">—</span></div>
+    <div class="sum-divider"></div>
+    <div class="sum-row"><span class="lbl">Discretionary pool</span><span id="jun-pool" style="color:var(--accent)">—</span></div>
+    <div class="sum-row"><span class="lbl">Daily budget (30 days)</span><span id="jun-daily" style="color:var(--green)">—</span></div>
+  </div>
+
+  <!-- June Fixed Bills (collapsible) -->
+  <div class="sec">Fixed Bills — June</div>
+  <div class="card">
+    <div class="card-header" onclick="toggleCard('jun-bills-body','jun-bills-chev')">
+      <span class="card-title">Monthly Bills</span>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span class="card-total" id="jun-bills-total" style="color:var(--red)"></span>
+        <span class="card-chevron" id="jun-bills-chev">▼</span>
+      </div>
+    </div>
+    <div class="card-body" id="jun-bills-body"></div>
+  </div>
+
+  <!-- June Income (collapsible) -->
+  <div class="sec">Regular Income — June</div>
+  <div class="card">
+    <div class="card-header" onclick="toggleCard('jun-income-body','jun-income-chev')">
+      <span class="card-title">Income Sources</span>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span class="card-total" id="jun-income-total" style="color:var(--green)"></span>
+        <span class="card-chevron" id="jun-income-chev">▼</span>
+      </div>
+    </div>
+    <div class="card-body" id="jun-income-body"></div>
+  </div>
+
+</div><!-- end view-june -->
 
 <!-- FAB -->
 <button class="fab" onclick="openEdit()">✏️</button>
@@ -463,10 +547,28 @@ const SPENDING = {
 
 <script>
 // ══════════════════════════════════════════════════════════════
+// CATEGORY DEFINITIONS
+// ══════════════════════════════════════════════════════════════
+const DISC_CATS = [
+  {key:'dining',        icon:'🍽️', label:'Dining Out'},
+  {key:'delivery',      icon:'🛵', label:'Delivery'},
+  {key:'coffee',        icon:'☕', label:'Coffee'},
+  {key:'shopping',      icon:'🛍️', label:'Shopping'},
+  {key:'home',          icon:'🏠', label:'Home & Maint'},
+  {key:'entertainment', icon:'🎭', label:'Entertainment'},
+  {key:'auto',          icon:'🚗', label:'Auto'},
+  {key:'subscriptions', icon:'📱', label:'Subscriptions'},
+  {key:'pets',          icon:'🐾', label:'Pets'},
+  {key:'cash',          icon:'💵', label:'Cash/ATM'},
+  {key:'other',         icon:'📌', label:'Other'},
+];
+
+// ══════════════════════════════════════════════════════════════
 // DEFAULT CONFIG
 // ══════════════════════════════════════════════════════════════
 const DEFAULTS = {
-  savingsRate: 10,  // percent (0–25)
+  savingsRate: 10,
+  savingsRateNext: 10,
   bills: [
     {id:1,  name:"Mortgage (UWM)",             amount:2209.28, day:1,  freq:"monthly"},
     {id:2,  name:"Capital One Auto",            amount:689.02,  day:30, freq:"monthly"},
@@ -502,24 +604,29 @@ const DEFAULTS = {
 // ══════════════════════════════════════════════════════════════
 const STORAGE_KEY = 'bryce_budget_v1';
 function loadConfig() {
-  try { const s=localStorage.getItem(STORAGE_KEY); if(s) return JSON.parse(s); } catch(e){}
+  try {
+    const s = localStorage.getItem(STORAGE_KEY);
+    if (s) {
+      const saved = JSON.parse(s);
+      // Merge so new default fields are picked up
+      return { ...JSON.parse(JSON.stringify(DEFAULTS)), ...saved };
+    }
+  } catch(e) {}
   return JSON.parse(JSON.stringify(DEFAULTS));
 }
 function saveConfig(c) { localStorage.setItem(STORAGE_KEY, JSON.stringify(c)); }
 
 let config = loadConfig();
-let nextId = 200;
+let nextId  = 200;
+let currentTab = 'this-month';
 
 // ══════════════════════════════════════════════════════════════
 // HELPERS
 // ══════════════════════════════════════════════════════════════
 const $  = id => document.getElementById(id);
-const c$ = id => document.createElement(id);
 
-function fmt(n, forceSign=false) {
-  const s = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:0,maximumFractionDigits:0}).format(Math.abs(n));
-  if (forceSign) return (n >= 0 ? '+' : '−') + s;
-  return s;
+function fmt(n) {
+  return new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:0,maximumFractionDigits:0}).format(Math.abs(n));
 }
 function fmtD(n) {
   const abs = Math.abs(n), s = Math.floor(abs).toLocaleString(), c = (abs % 1).toFixed(2).slice(1);
@@ -555,31 +662,53 @@ function payoffDateCalc(balance, payment, rate) {
   return d;
 }
 
+// Returns paycheck dates in a given month (0-indexed) based on bi-weekly anchor May 15, 2026
+function getPaycheckDatesInMonth(year, month) {
+  const anchor = new Date(2026, 4, 15);
+  const dates = [];
+  let d = new Date(anchor);
+  // Walk forward until we reach the target month
+  while (d.getFullYear() < year || (d.getFullYear() === year && d.getMonth() < month)) {
+    d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 14);
+  }
+  while (d.getFullYear() === year && d.getMonth() === month) {
+    dates.push(d.getDate());
+    d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 14);
+  }
+  return dates;
+}
+
+function getSpendingByCategory() {
+  const result = {};
+  SPENDING.discretionary.forEach(t => {
+    const cat = t.cat || 'other';
+    if (!result[cat]) result[cat] = { total: 0, count: 0 };
+    result[cat].total += t.amount;
+    result[cat].count++;
+  });
+  return result;
+}
+
 // ══════════════════════════════════════════════════════════════
 // CALCULATIONS
 // ══════════════════════════════════════════════════════════════
 function totalBillsMonthly() {
   return config.bills.reduce((s,b) => {
-    if (b.freq==='quarterly') return s + b.amount/3;
+    if (b.freq === 'quarterly') return s + b.amount / 3;
     return s + b.amount;
   }, 0);
 }
 
-function totalIncomeMonthly() {
-  // Red Cross: bi-weekly, SPENDING knows how many paychecks this month
+function totalIncomeMonthly(paychecks) {
   const rc = config.income.find(i => i.freq === 'biweekly');
-  const checks = (SPENDING.month && SPENDING.lastRefreshed) ? SPENDING.paychecksThisMonth : 2;
+  const checks = paychecks !== undefined ? paychecks : (SPENDING.lastRefreshed ? SPENDING.paychecksThisMonth : 2);
   let total = rc ? rc.amount * checks : 0;
   config.income.filter(i => i.freq !== 'biweekly').forEach(i => total += i.amount);
   return total;
 }
 
 function discretionarySpent() {
-  return SPENDING.discretionary.reduce((s,t) => s+t.amount, 0);
-}
-
-function necTotal(key) {
-  return (SPENDING[key] || []).reduce((s,t)=>s+t.amount,0);
+  return SPENDING.discretionary.reduce((s,t) => s + t.amount, 0);
 }
 
 // ══════════════════════════════════════════════════════════════
@@ -601,11 +730,8 @@ function getUpcoming(today) {
       }
     }
   });
-  // Bi-weekly paychecks
   const rc = config.income.find(i=>i.freq==='biweekly');
   if (rc) {
-    // Next paycheck: find next occurrence after today based on bi-weekly from anchor
-    // Anchor: May 15, 2026
     const anchor = new Date(2026,4,15);
     const dayDiff = Math.floor((new Date(y,m,d) - anchor) / 86400000);
     const daysToNext = ((14 - (dayDiff % 14)) % 14) || 14;
@@ -618,19 +744,65 @@ function getUpcoming(today) {
 }
 
 // ══════════════════════════════════════════════════════════════
-// RENDER
+// TAB SWITCHING
 // ══════════════════════════════════════════════════════════════
-function render() {
-  const today = new Date();
+function switchTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.tab === tab);
+  });
+  $('view-this-month').style.display = tab === 'this-month' ? 'block' : 'none';
+  $('view-june').style.display        = tab === 'june'       ? 'block' : 'none';
+  $('prog-wrap').style.display        = tab === 'this-month' ? 'block' : 'none';
+  $('stale-banner').style.display     = 'none'; // re-evaluated in render
+  render();
+}
+
+// ══════════════════════════════════════════════════════════════
+// RENDER — THIS MONTH
+// ══════════════════════════════════════════════════════════════
+function renderThisMonth(today) {
   const y=today.getFullYear(), m=today.getMonth(), d=today.getDate();
   const dim = daysInMonth(y,m);
-  const daysLeft = dim - d + 1; // including today
+  const daysLeft = dim - d + 1;
 
-  // Header
-  $('hdr-date').textContent = today.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+  const income    = totalIncomeMonthly();
+  const bills     = totalBillsMonthly();
+  const savings   = income * (config.savingsRate / 100);
+  const pool      = Math.max(0, income - bills - savings);
+  const spent     = discretionarySpent();
+  const remaining = pool - spent;
+  const dailyAdj  = remaining / daysLeft;
+
+  // Hero
+  $('hero-label').textContent = 'Daily Discretionary Budget';
+  const dn = fmtD(dailyAdj);
+  $('hero-dollars').textContent = dn.dollars;
+  $('hero-cents').textContent   = dn.cents;
+  $('hero-amt').className = 'hero-amt' + (dailyAdj < 0 ? ' danger' : dailyAdj < 50 ? ' warning' : '');
+  if (SPENDING.lastRefreshed) {
+    $('hero-sub').innerHTML = `<strong>${fmt(remaining)}</strong> remaining &nbsp;·&nbsp; ${daysLeft} days left`;
+  } else {
+    $('hero-sub').innerHTML = `<strong>${fmt(pool)}</strong> pool this month &nbsp;·&nbsp; ${daysLeft} days left`;
+  }
+  $('bonus-tag').innerHTML = SPENDING.bonusPaycheck
+    ? '<div class="hero-bonus">🎉 3-Paycheck Month — Extra RC paycheck added</div>' : '';
+
+  // Savings slider
+  $('slider-label').textContent = `${config.savingsRate}% — ${fmt(savings)}/mo`;
+  $('savings-slider').value = config.savingsRate;
+  $('savings-label-text').textContent = 'Savings target';
+
+  // Progress
+  const pct = (d/dim*100).toFixed(1);
+  $('prog-fill').style.width = pct+'%';
+  $('prog-label').textContent = `Day ${d} of ${dim}`;
+  $('prog-days').textContent  = `${daysLeft} days remaining`;
+
+  // Stale banner
   if (SPENDING.lastRefreshed) {
     const rd = new Date(SPENDING.lastRefreshed);
-    const hoursAgo = Math.round((today-rd)/3600000);
+    const hoursAgo = Math.round((today - rd) / 3600000);
     $('hdr-refresh').textContent = hoursAgo < 1 ? 'Just refreshed' : `Refreshed ${hoursAgo}h ago`;
     $('hdr-refresh').className = hoursAgo > 8 ? 'refresh-stale' : '';
     $('stale-banner').style.display = hoursAgo > 24 ? 'block' : 'none';
@@ -640,43 +812,6 @@ function render() {
     $('stale-banner').style.display = 'block';
   }
 
-  // Core numbers
-  const income    = totalIncomeMonthly();
-  const bills     = totalBillsMonthly();
-  const savings   = income * (config.savingsRate / 100);
-  const pool      = Math.max(0, income - bills - savings);
-  const spent     = discretionarySpent();
-  const remaining = pool - spent;
-  const dailyBase = pool / dim;
-  const dailyAdj  = remaining / daysLeft;
-
-  // Savings slider label
-  const sliderPct = config.savingsRate;
-  $('slider-label').textContent = `${sliderPct}% — ${fmt(savings)}/mo`;
-  $('savings-slider').value = sliderPct;
-
-  // Hero
-  const dn = fmtD(dailyAdj);
-  const heroEl = $('hero-amt');
-  $('hero-dollars').textContent = dn.dollars;
-  $('hero-cents').textContent   = dn.cents;
-  heroEl.className = 'hero-amt' + (dailyAdj < 0 ? ' danger' : dailyAdj < 50 ? ' warning' : '');
-
-  // Hero sub
-  if (SPENDING.lastRefreshed) {
-    $('hero-sub').innerHTML = `<strong>${fmt(remaining)}</strong> remaining &nbsp;·&nbsp; ${daysLeft} days left`;
-  } else {
-    $('hero-sub').innerHTML = `<strong>${fmt(pool)}</strong> pool this month &nbsp;·&nbsp; ${daysLeft} days left`;
-  }
-  $('bonus-tag').innerHTML = SPENDING.bonusPaycheck
-    ? '<div class="hero-bonus">🎉 3-Paycheck Month — Extra RC paycheck added</div>' : '';
-
-  // Progress
-  const pct = (d/dim*100).toFixed(1);
-  $('prog-fill').style.width = pct+'%';
-  $('prog-label').textContent = `Day ${d} of ${dim}`;
-  $('prog-days').textContent  = `${daysLeft} days remaining`;
-
   // Summary
   $('sum-income').textContent   = '+'+fmt(income);
   $('sum-bills').textContent    = '−'+fmt(bills);
@@ -684,7 +819,7 @@ function render() {
   $('sum-pool').textContent     = fmt(pool);
   $('sum-daysrem').textContent  = `${daysLeft} days left`;
   if (SPENDING.lastRefreshed) {
-    $('sum-spent').textContent    = '−'+fmt(spent);
+    $('sum-spent').textContent     = '−'+fmt(spent);
     $('sum-remaining').textContent = fmt(remaining);
   } else {
     $('sum-spent').textContent     = '— (not refreshed)';
@@ -692,42 +827,62 @@ function render() {
   }
 
   // Necessities
-  const necKeys = ['groceries','gas','pharmacy'];
-  const necIds  = ['nec-groceries','nec-gas','nec-pharmacy'];
-  const necCtIds= ['nec-groceries-ct','nec-gas-ct','nec-pharmacy-ct'];
-  necKeys.forEach((k,i)=>{
-    const items = SPENDING[k]||[];
+  ['groceries','gas','pharmacy'].forEach((k,i) => {
+    const ids = [['nec-groceries','nec-groceries-ct'],['nec-gas','nec-gas-ct'],['nec-pharmacy','nec-pharmacy-ct']];
+    const items = SPENDING[k] || [];
     const sum = items.reduce((s,t)=>s+t.amount,0);
-    $(necIds[i]).textContent   = SPENDING.lastRefreshed ? fmt(sum) : '—';
-    $(necCtIds[i]).textContent = SPENDING.lastRefreshed ? `${items.length} transactions` : '';
+    $(ids[i][0]).textContent = SPENDING.lastRefreshed ? fmt(sum) : '—';
+    $(ids[i][1]).textContent = SPENDING.lastRefreshed ? `${items.length} transactions` : '';
   });
+
+  // Spending breakdown
+  const totalDisc = discretionarySpent();
+  $('disc-total').textContent = SPENDING.lastRefreshed ? fmt(totalDisc) : '—';
+  if (SPENDING.lastRefreshed) {
+    const byCat = getSpendingByCategory();
+    $('disc-body').innerHTML = DISC_CATS.map(cat => {
+      const data = byCat[cat.key] || {total:0, count:0};
+      if (data.total === 0) return '';
+      const pct = totalDisc > 0 ? (data.total / totalDisc * 100) : 0;
+      return `<div class="disc-row">
+        <div class="disc-icon">${cat.icon}</div>
+        <div class="disc-label">${cat.label}</div>
+        <div class="disc-bar-wrap"><div class="disc-bar" style="width:${pct.toFixed(1)}%"></div></div>
+        <div class="disc-right">
+          <div class="disc-amt">${fmt(data.total)}</div>
+          <div class="disc-ct">${data.count} txn${data.count!==1?'s':''}</div>
+        </div>
+      </div>`;
+    }).join('');
+  } else {
+    $('disc-body').innerHTML = '<div style="padding:16px 18px;font-size:13px;color:var(--t3)">No spending data yet</div>';
+  }
 
   // Upcoming
   const up = getUpcoming(today);
-  $('upcoming-card').innerHTML = up.length===0
+  $('upcoming-card').innerHTML = up.length === 0
     ? `<div class="row"><div class="row-l"><div class="row-name" style="color:var(--t3)">Nothing due in the next 7 days</div></div></div>`
-    : up.map(item=>{
-        const isInc  = item.type==='income';
+    : up.map(item => {
+        const isInc  = item.type === 'income';
         const label  = item.offset===0?'Today':item.offset===1?'Tomorrow':`${item.offset} days`;
         const cls    = item.offset===0?'tag-now':'tag-soon';
         const color  = isInc?'var(--green)':'var(--red)';
         const prefix = isInc?'+':'−';
-        const amtStr = prefix + fmt(item.amount);
         const freqLbl= item.freq==='quarterly'?'Quarterly':item.freq==='biweekly'?'Bi-weekly':'Monthly';
         return `<div class="row">
           <div class="row-l">
             <div class="row-name">${item.name} <span class="tag ${cls}">${label}</span></div>
             <div class="row-meta">${isInc?'Income':'Bill'} · ${freqLbl}</div>
           </div>
-          <div class="row-amt" style="color:${color}">${amtStr}</div>
+          <div class="row-amt" style="color:${color}">${prefix}${fmt(item.amount)}</div>
         </div>`;
       }).join('');
 
   // Debts
   const needsDebtInput = config.debts.some(d=>d.needsBalance && d.balance===0);
   $('debt-warn').style.display = needsDebtInput ? 'block' : 'none';
-  $('debt-card').innerHTML = config.debts.map(debt=>{
-    if (debt.needsBalance && debt.balance===0) {
+  $('debt-card').innerHTML = config.debts.map(debt => {
+    if (debt.needsBalance && debt.balance === 0) {
       return `<div class="debt-row">
         <div class="debt-top"><div class="debt-name">${debt.name}</div></div>
         <div class="debt-needs-input">⚠️ Enter current balance in ✏️ Edit to see payoff date</div>
@@ -772,8 +927,8 @@ function render() {
   // Bills list
   const billsMonthly = totalBillsMonthly();
   $('bills-total').textContent = '−'+fmt(billsMonthly);
-  $('bills-body').innerHTML = config.bills.map(b=>{
-    const isQ = b.freq==='quarterly';
+  $('bills-body').innerHTML = config.bills.map(b => {
+    const isQ = b.freq === 'quarterly';
     const monthlyEq = isQ ? ` <span style="font-size:11px;color:var(--t3)">(${fmt(b.amount/3)}/mo)</span>` : '';
     const varTag = b.isVariable ? ` <span class="tag tag-variable">est.</span>` : '';
     return `<div class="row">
@@ -786,10 +941,10 @@ function render() {
   }).join('');
 
   // Income list
-  const rcChecks = (SPENDING.lastRefreshed) ? SPENDING.paychecksThisMonth : 2;
+  const rcChecks = SPENDING.lastRefreshed ? SPENDING.paychecksThisMonth : 2;
   $('income-total').textContent = '+'+fmt(income);
-  $('income-body').innerHTML = config.income.map(i=>{
-    const isBW = i.freq==='biweekly';
+  $('income-body').innerHTML = config.income.map(i => {
+    const isBW = i.freq === 'biweekly';
     const checks = isBW ? rcChecks : 1;
     const monthlyAmt = i.amount * checks;
     const label = isBW
@@ -803,6 +958,104 @@ function render() {
       <div class="row-amt" style="color:var(--green)">+${fmt(monthlyAmt)}</div>
     </div>`;
   }).join('');
+}
+
+// ══════════════════════════════════════════════════════════════
+// RENDER — JUNE
+// ══════════════════════════════════════════════════════════════
+function renderJune() {
+  const junChecks   = getPaycheckDatesInMonth(2026, 5).length; // June = month index 5
+  const junDateList = getPaycheckDatesInMonth(2026, 5);
+  const rc          = config.income.find(i => i.freq === 'biweekly');
+  const rcMonthly   = rc ? rc.amount * junChecks : 0;
+  const nonRc       = config.income.filter(i => i.freq !== 'biweekly').reduce((s,i) => s + i.amount, 0);
+  const junIncome   = rcMonthly + nonRc;
+  const junBills    = totalBillsMonthly();
+  const junSavings  = junIncome * (config.savingsRateNext / 100);
+  const junPool     = Math.max(0, junIncome - junBills - junSavings);
+  const junDaily    = junPool / 30;
+
+  // Savings slider (June)
+  $('savings-slider').value = config.savingsRateNext;
+  $('slider-label').textContent = `${config.savingsRateNext}% — ${fmt(junSavings)}/mo`;
+  $('savings-label-text').textContent = 'June savings target';
+
+  // Hero (June)
+  $('hero-label').textContent = 'June Daily Budget';
+  const dn = fmtD(junDaily);
+  $('hero-dollars').textContent = dn.dollars;
+  $('hero-cents').textContent   = dn.cents;
+  $('hero-amt').className = 'hero-amt'; // always green for forecast
+  $('hero-sub').innerHTML = `<strong>${fmt(junPool)}</strong> pool &nbsp;·&nbsp; 30 days`;
+  $('bonus-tag').innerHTML = junChecks === 3
+    ? '<div class="hero-bonus">🎉 3-Paycheck Month</div>' : '';
+
+  // Summary card
+  $('jun-income').textContent   = '+'+fmt(junIncome);
+  $('jun-bills-sum').textContent = '−'+fmt(junBills);
+  $('jun-savings').textContent  = '−'+fmt(junSavings);
+  $('jun-pool').textContent     = fmt(junPool);
+  $('jun-daily').textContent    = fmt(junDaily)+'/day';
+
+  // June bills list
+  $('jun-bills-total').textContent = '−'+fmt(junBills);
+  $('jun-bills-body').innerHTML = config.bills.map(b => {
+    const isQ  = b.freq === 'quarterly';
+    const day  = Math.min(b.day, 30); // June has 30 days
+    const varTag = b.isVariable ? ` <span class="tag tag-variable">est.</span>` : '';
+    const qNote = isQ ? ` · ${fmt(b.amount)} billed quarterly` : '';
+    return `<div class="row">
+      <div class="row-l">
+        <div class="row-name">${b.name}${varTag}</div>
+        <div class="row-meta">${isQ?'Quarterly':'Monthly'} · Due June ${day}${qNote}</div>
+      </div>
+      <div class="row-amt" style="color:var(--red)">−${fmt(isQ ? b.amount/3 : b.amount)}</div>
+    </div>`;
+  }).join('');
+
+  // June income list
+  $('jun-income-total').textContent = '+'+fmt(junIncome);
+  $('jun-income-body').innerHTML = config.income.map(i => {
+    const isBW = i.freq === 'biweekly';
+    const checks = isBW ? junChecks : 1;
+    const amt = i.amount * checks;
+    let label;
+    if (isBW) {
+      const datesStr = junDateList.map(d => `June ${d}`).join(' & ');
+      label = `${checks} paychecks · ${datesStr}`;
+    } else {
+      const day = Math.min(i.day, 30);
+      label = `Monthly · June ${day}`;
+    }
+    return `<div class="row">
+      <div class="row-l">
+        <div class="row-name">${i.name}</div>
+        <div class="row-meta">${label}</div>
+      </div>
+      <div class="row-amt" style="color:var(--green)">+${fmt(amt)}</div>
+    </div>`;
+  }).join('');
+}
+
+// ══════════════════════════════════════════════════════════════
+// RENDER — MAIN ENTRY
+// ══════════════════════════════════════════════════════════════
+function render() {
+  const today = new Date();
+  $('hdr-date').textContent = today.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+
+  if (currentTab === 'this-month') {
+    renderThisMonth(today);
+  } else {
+    // June tab: still update the stale refresh info in header
+    if (SPENDING.lastRefreshed) {
+      const rd = new Date(SPENDING.lastRefreshed);
+      const hoursAgo = Math.round((today - rd) / 3600000);
+      $('hdr-refresh').textContent = hoursAgo < 1 ? 'Just refreshed' : `Refreshed ${hoursAgo}h ago`;
+      $('hdr-refresh').className = hoursAgo > 8 ? 'refresh-stale' : '';
+    }
+    renderJune();
+  }
 }
 
 // ══════════════════════════════════════════════════════════════
@@ -822,16 +1075,20 @@ function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;'); 
 function openEdit() {
   let h = '';
 
-  // Savings rate
   h += `<div class="edit-sec">Savings Rate</div>
-    <div class="field">
-      <label>Savings Target (%)</label>
-      <input type="number" id="edit-savings" min="0" max="25" value="${config.savingsRate}" placeholder="10">
+    <div class="frow">
+      <div class="field">
+        <label>This Month (%)</label>
+        <input type="number" id="edit-savings" min="0" max="25" value="${config.savingsRate}" placeholder="10">
+      </div>
+      <div class="field">
+        <label>June (%)</label>
+        <input type="number" id="edit-savings-next" min="0" max="25" value="${config.savingsRateNext}" placeholder="10">
+      </div>
     </div>`;
 
-  // Debts
   h += `<div class="edit-sec">Debt Balances</div>`;
-  config.debts.forEach(d=>{
+  config.debts.forEach(d => {
     h += `<div class="field-row" data-debt-id="${d.id}">
       <div class="frow">
         <div class="field" style="flex:2"><label>Name</label><input type="text" class="d-name" value="${esc(d.name)}"></div>
@@ -847,9 +1104,8 @@ function openEdit() {
   });
   h += `<button class="add-btn" onclick="addDebt()">+ Add a debt</button>`;
 
-  // Bills
   h += `<div class="edit-sec">Bills</div>`;
-  config.bills.forEach(b=>{
+  config.bills.forEach(b => {
     h += `<div class="field-row" data-bill-id="${b.id}">
       <div class="frow">
         <div class="field" style="flex:2"><label>Name</label><input type="text" class="b-name" value="${esc(b.name)}"></div>
@@ -869,9 +1125,8 @@ function openEdit() {
   });
   h += `<button class="add-btn" onclick="addBill()">+ Add a bill</button>`;
 
-  // Income
   h += `<div class="edit-sec">Income</div>`;
-  config.income.forEach(i=>{
+  config.income.forEach(i => {
     h += `<div class="field-row" data-inc-id="${i.id}">
       <div class="frow">
         <div class="field" style="flex:2"><label>Name</label><input type="text" class="i-name" value="${esc(i.name)}"></div>
@@ -903,9 +1158,10 @@ function removeBill(id)  { config.bills  = config.bills.filter(x=>x.id!==id);  o
 function removeIncome(id){ config.income = config.income.filter(x=>x.id!==id); openEdit(); }
 
 function saveEdit() {
-  config.savingsRate = parseInt($('edit-savings').value) || 0;
+  config.savingsRate     = parseInt($('edit-savings').value)      || 0;
+  config.savingsRateNext = parseInt($('edit-savings-next').value) || 0;
 
-  document.querySelectorAll('[data-debt-id]').forEach(row=>{
+  document.querySelectorAll('[data-debt-id]').forEach(row => {
     const id=parseInt(row.dataset.debtId), d=config.debts.find(x=>x.id===id); if(!d)return;
     d.name      = row.querySelector('.d-name').value.trim();
     d.balance   = parseFloat(row.querySelector('.d-bal').value)||0;
@@ -914,14 +1170,14 @@ function saveEdit() {
     d.payoffStr = row.querySelector('.d-payoff').value.trim()||null;
     d.needsBalance = d.balance === 0;
   });
-  document.querySelectorAll('[data-bill-id]').forEach(row=>{
+  document.querySelectorAll('[data-bill-id]').forEach(row => {
     const id=parseInt(row.dataset.billId), b=config.bills.find(x=>x.id===id); if(!b)return;
     b.name   = row.querySelector('.b-name').value.trim();
     b.amount = parseFloat(row.querySelector('.b-amt').value)||0;
     b.day    = parseInt(row.querySelector('.b-day').value)||1;
     b.freq   = row.querySelector('.b-freq').value;
   });
-  document.querySelectorAll('[data-inc-id]').forEach(row=>{
+  document.querySelectorAll('[data-inc-id]').forEach(row => {
     const id=parseInt(row.dataset.incId), i=config.income.find(x=>x.id===id); if(!i)return;
     i.name   = row.querySelector('.i-name').value.trim();
     i.amount = parseFloat(row.querySelector('.i-amt').value)||0;
@@ -938,10 +1194,15 @@ function closeEdit(){ $('overlay').classList.remove('open'); }
 $('overlay').addEventListener('click', e=>{ if(e.target===$('overlay')) closeEdit(); });
 
 // ══════════════════════════════════════════════════════════════
-// SAVINGS SLIDER (live)
+// SAVINGS SLIDER (tab-aware)
 // ══════════════════════════════════════════════════════════════
-$('savings-slider').addEventListener('input', e=>{
-  config.savingsRate = parseInt(e.target.value);
+$('savings-slider').addEventListener('input', e => {
+  const val = parseInt(e.target.value);
+  if (currentTab === 'this-month') {
+    config.savingsRate = val;
+  } else {
+    config.savingsRateNext = val;
+  }
   saveConfig(config);
   render();
 });
