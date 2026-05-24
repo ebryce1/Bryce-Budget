@@ -346,6 +346,11 @@ const SPENDING = {
     {date:"2026-05-16",merchant:"CVS",amount:41.67},
     {date:"2026-05-04",merchant:"CVS",amount:30.00},
     {date:"2026-05-02",merchant:"Walgreens",amount:10.10},
+  ],
+  // Credit card balances due in June (pulled 2026-05-23)
+  juneCCBills: [
+    {name:"Amex — May statement",              amount:3672.95},
+    {name:"Capital One Quicksilver — May stmt",amount:6916.30},
   ]
 };
 </script>
@@ -970,9 +975,10 @@ function renderJune() {
   const rcMonthly   = rc ? rc.amount * junChecks : 0;
   const nonRc       = config.income.filter(i => i.freq !== 'biweekly').reduce((s,i) => s + i.amount, 0);
   const junIncome   = rcMonthly + nonRc;
-  const junBills    = totalBillsMonthly();
+  const ccBillsTotal = (SPENDING.juneCCBills || []).reduce((s,b) => s + b.amount, 0);
+  const junBills    = totalBillsMonthly() + ccBillsTotal;
   const junSavings  = junIncome * (config.savingsRateNext / 100);
-  const junPool     = Math.max(0, junIncome - junBills - junSavings);
+  const junPool     = junIncome - junBills - junSavings;
   const junDaily    = junPool / 30;
 
   // Savings slider (June)
@@ -983,10 +989,12 @@ function renderJune() {
   // Hero (June)
   $('hero-label').textContent = 'June Daily Budget';
   const dn = fmtD(junDaily);
-  $('hero-dollars').textContent = dn.dollars;
+  $('hero-dollars').textContent = (junDaily < 0 ? '−' : '') + dn.dollars;
   $('hero-cents').textContent   = dn.cents;
-  $('hero-amt').className = 'hero-amt'; // always green for forecast
-  $('hero-sub').innerHTML = `<strong>${fmt(junPool)}</strong> pool &nbsp;·&nbsp; 30 days`;
+  $('hero-amt').className = 'hero-amt' + (junDaily < 0 ? ' danger' : junDaily < 50 ? ' warning' : '');
+  $('hero-sub').innerHTML = junPool < 0
+    ? `<strong style="color:var(--red)">${fmt(junPool)} over budget</strong> &nbsp;·&nbsp; 30 days`
+    : `<strong>${fmt(junPool)}</strong> pool &nbsp;·&nbsp; 30 days`;
   $('bonus-tag').innerHTML = junChecks === 3
     ? '<div class="hero-bonus">🎉 3-Paycheck Month</div>' : '';
 
@@ -994,11 +1002,21 @@ function renderJune() {
   $('jun-income').textContent   = '+'+fmt(junIncome);
   $('jun-bills-sum').textContent = '−'+fmt(junBills);
   $('jun-savings').textContent  = '−'+fmt(junSavings);
-  $('jun-pool').textContent     = fmt(junPool);
+  $('jun-pool').textContent     = (junPool < 0 ? '−' : '') + fmt(junPool);
+  $('jun-pool').style.color     = junPool < 0 ? 'var(--red)' : 'var(--accent)';
   $('jun-daily').textContent    = fmt(junDaily)+'/day';
 
   // June bills list
   $('jun-bills-total').textContent = '−'+fmt(junBills);
+  const ccRows = (SPENDING.juneCCBills || []).map(b =>
+    `<div class="row">
+      <div class="row-l">
+        <div class="row-name">${b.name} <span class="tag tag-soon">CC Due</span></div>
+        <div class="row-meta">May statement balance · Pay in full</div>
+      </div>
+      <div class="row-amt" style="color:var(--red)">−${fmt(b.amount)}</div>
+    </div>`
+  ).join('');
   $('jun-bills-body').innerHTML = config.bills.map(b => {
     const isQ  = b.freq === 'quarterly';
     const day  = Math.min(b.day, 30); // June has 30 days
@@ -1011,7 +1029,7 @@ function renderJune() {
       </div>
       <div class="row-amt" style="color:var(--red)">−${fmt(isQ ? b.amount/3 : b.amount)}</div>
     </div>`;
-  }).join('');
+  }).join('') + ccRows;
 
   // June income list
   $('jun-income-total').textContent = '+'+fmt(junIncome);
