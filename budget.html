@@ -576,6 +576,7 @@ const DEFAULTS = {
   savingsRateNext: 10,
   bills: [
     {id:1,  name:"Mortgage (UWM)",             amount:2209.28, day:1,  freq:"monthly"},
+    {id:15, name:"Mortgage (NewRez)",          amount:4471.24, day:1,  freq:"monthly"},
     {id:2,  name:"Capital One Auto",            amount:689.02,  day:30, freq:"monthly"},
     {id:3,  name:"Employee Loan (Amer. Re)",    amount:378.11,  day:15, freq:"monthly"},
     {id:4,  name:"Citi (0% transfer)",          amount:585.83,  day:14, freq:"monthly"},
@@ -607,7 +608,7 @@ const DEFAULTS = {
 // ══════════════════════════════════════════════════════════════
 // STATE
 // ══════════════════════════════════════════════════════════════
-const STORAGE_KEY = 'bryce_budget_v1';
+const STORAGE_KEY = 'bryce_budget_v2';
 function loadConfig() {
   try {
     const s = localStorage.getItem(STORAGE_KEY);
